@@ -1,0 +1,112 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — SHOP</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=5">
+</head>
+<body>
+
+<section class="auth-page">
+
+    <div class="auth-left">
+        <a href="/" class="logo">SHOP<span>.</span></a>
+
+        <div class="auth-form-wrapper">
+            <div class="auth-heading">
+                <span class="section-label">JOIN OUR COMMUNITY</span>
+                <h1>Create Account</h1>
+                <p>Fill in your details to get started.</p>
+            </div>
+
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="form-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <input
+                type="text"
+                name="first_name"
+                placeholder="First Name"
+                value="{{ form.first_name.value|default:'' }}"
+                required
+            >
+            {{ form.first_name.errors }}
+
+            <input
+                type="text"
+                name="last_name"
+                placeholder="Last Name"
+                value="{{ form.last_name.value|default:'' }}"
+                required
+            >
+            {{ form.last_name.errors }}
+
+            <input
+                type="tel"
+                name="phone_number"
+                placeholder="Phone Number"
+                value="{{ form.phone_number.value|default:'' }}"
+            >
+            {{ form.phone_number.errors }}
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                value="{{ form.email.value|default:'' }}"
+                required
+            >
+            {{ form.email.errors }}
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
+            {{ form.password.errors }}
+
+            <input
+                type="password"
+                name="password_confirm"
+                placeholder="Confirm Password"
+                required
+            >
+            {{ form.password_confirm.errors }}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="/login/">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <div class="auth-right">
+        <div class="auth-promo">
+            <span>DISCOVER SHOP</span>
+            <h2>Everything you love.<br>All in one place.</h2>
+            <p>Create your account and start exploring our marketplace.</p>
+            <div class="auth-decoration">SHOP.</div>
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>

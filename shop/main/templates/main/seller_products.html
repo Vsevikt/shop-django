@@ -1,0 +1,71 @@
+<div class="shopping-heading">
+    <div>
+        <span class="section-label">SELLER CENTER</span>
+        <h2>My Products</h2>
+        <p>Manage your product listings.</p>
+    </div>
+
+    <a href="{% url 'product_create' %}" class="primary-button">
+        + Add Product
+    </a>
+</div>
+
+<div class="products-grid">
+
+    {% for product in products %}
+        <article class="product-card">
+            <a href="{% url 'product_detail' product.id %}"
+               class="product-image-placeholder">
+                <span>{{ product.title|first|upper }}</span>
+            </a>
+
+            <div class="product-info">
+
+                {% if product.category %}
+                    <span class="product-category">
+                        {{ product.category.name }}
+                    </span>
+                {% endif %}
+
+                <h3>
+                    <a href="{% url 'product_detail' product.id %}">
+                        {{ product.title }}
+                    </a>
+                </h3>
+
+                <div class="product-card-bottom">
+                    <strong>${{ product.price }}</strong>
+                </div>
+
+                <p>
+                    Quantity: {{ product.quantity }}
+                </p>
+
+                <p>
+                    Status:
+                    {% if product.available and product.quantity > 0 %}
+                        <span>Available</span>
+                    {% else %}
+                        <span>Unavailable</span>
+                    {% endif %}
+                </p>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="empty-shopping">
+            <h2>No products yet</h2>
+            <p>Add your first product to start selling.</p>
+
+            <a href="{% url 'product_create' %}"
+               class="primary-button">
+                Add Your First Product
+            </a>
+        </div>
+
+    {% endfor %}
+
+</div>

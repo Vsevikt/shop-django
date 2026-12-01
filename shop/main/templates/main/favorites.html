@@ -1,0 +1,80 @@
+{% extends "main/layout.html" %}
+
+{% block title %}My Wishlist — SHOP{% endblock %}
+
+{% block content %}
+
+<section class="shopping-page">
+    <div class="container">
+
+        <div class="shopping-heading">
+            <div>
+                <span class="section-label">YOUR COLLECTION</span>
+                <h1>My Wishlist</h1>
+                <p>All the products you love in one place.</p>
+            </div>
+
+            <a href="/products/" class="text-link">← Explore Products</a>
+        </div>
+
+        <div class="favorites-grid">
+
+
+        {% for favorite in favorites %}
+        <article class="product-card">
+
+            <a href="{% url 'product_detail' favorite.product.id %}"
+               class="product-image-placeholder">
+                <span>{{ favorite.product.title|first|upper }}</span>
+            </a>
+
+            <div class="product-info">
+
+                {% if favorite.product.category %}
+                <span class="product-category">
+                    {{ favorite.product.category.name }}
+                </span>
+                {% endif %}
+
+                <h3>
+                    <a href="{% url 'product_detail' favorite.product.id %}">
+                        {{ favorite.product.title }}
+                    </a>
+                </h3>
+
+                <div class="product-card-bottom">
+                    <strong>${{ favorite.product.price }}</strong>
+                </div>
+
+                <div class="product-card-actions">
+                    <form method="POST"
+                          action="{% url 'favorite_remove' favorite.product.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="wishlist-button">
+                            Remove from Wishlist
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </article>
+        {% empty %}
+
+
+            <div class="empty-shopping favorites-empty">
+                <div class="empty-shopping-icon">♡</div>
+                <h2>Your wishlist is empty</h2>
+                <p>Save your favorite products to find them here later.</p>
+                <a href="/products/" class="primary-button">
+                    Explore Products
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

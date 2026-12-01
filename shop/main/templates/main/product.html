@@ -1,0 +1,59 @@
+{% extends "main/layout.html" %}
+
+{% block title %}{{ product.title }} — SHOP{% endblock %}
+
+{% block content %}
+<section class="shopping-page">
+    <div class="container">
+        <div class="product-detail">
+            <div class="product-detail-image">
+                <span>{{ product.title|first|upper }}</span>
+            </div>
+
+            <div class="product-detail-info">
+                {% if product.category %}
+                    <a href="{% url 'category_products' product.category.slug %}">
+                        {{ product.category.name }}
+                    </a>
+                {% endif %}
+
+                <h1>{{ product.title }}</h1>
+
+                <p class="product-detail-price">
+                    ${{ product.price }}
+                </p>
+
+                <p>{{ product.description|default:"No description available." }}</p>
+
+                {% if product.is_available %}
+                    <p>In stock: {{ product.quantity }}</p>
+                {% else %}
+                    <p>Out of stock</p>
+                {% endif %}
+
+                <div class="product-detail-actions">
+
+                <form method="POST" action="{% url 'favorite_add' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="wishlist-button">
+                        ♡ Add to Wishlist
+                    </button>
+                </form>
+
+                <form method="POST" action="{% url 'cart_add' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="cart-button">
+                        Add to Cart
+                    </button>
+                </form>
+
+                <a href="{% url 'product_list' %}" class="btn-primary">
+                    Back to Products
+                </a>
+
+            </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

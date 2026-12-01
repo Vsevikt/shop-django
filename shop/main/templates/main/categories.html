@@ -1,0 +1,26 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Categories — SHOP{% endblock %}
+
+{% block content %}
+<section class="shopping-page">
+    <div class="container">
+        <div class="shopping-heading">
+            <h1>Categories</h1>
+            <p>Explore our product categories.</p>
+        </div>
+
+        <div class="favorites-grid">
+            {% for category in categories %}
+                <a class="category-card"
+                   href="{% url 'category_products' category.slug %}">
+                    <h3>{{ category.name }}</h3>
+                    <span>Explore products →</span>
+                </a>
+            {% empty %}
+                <p>No categories available.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

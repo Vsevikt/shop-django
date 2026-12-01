@@ -1,0 +1,228 @@
+{% extends "main/layout.html" %}
+
+{% block title %}
+    {% if profile_user.role == "seller" %}
+        Seller Center — SHOP
+    {% else %}
+        My Account — SHOP
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+
+<section class="shopping-page">
+    <div class="container">
+
+        <div class="shopping-heading">
+            <div>
+                {% if profile_user.role == "seller" %}
+                    <span class="section-label">SELLER CENTER</span>
+                    <h1>Seller Dashboard</h1>
+                    <p>Manage your store, products and sales.</p>
+                {% else %}
+                    <span class="section-label">MY ACCOUNT</span>
+                    <h1>Customer Account</h1>
+                    <p>Manage your personal information and shopping.</p>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'home' %}" class="text-link">
+                ← Back to Marketplace
+            </a>
+        </div>
+
+        {% if profile_user.role == "seller" %}
+
+            <!-- Seller Navigation -->
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <a href="{% url 'user_profile' profile_user.id %}">
+                        Dashboard
+                    </a>
+                    <span>Store overview.</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <a href="?section=products">My Products</a>
+                    <p>{{ products.count }} products</p>
+                    <span>Manage your product listings.</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <a href="?section=sales">Sales</a>
+                    <p>{{ sales_count }} sales</p>
+                    <span>Track your sales activity.</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <a href="?section=profile">Store Profile</a>
+                    <span>View your account information.</span>
+                </div>
+
+            </div>
+
+            <!-- Seller Dashboard -->
+            {% if section == "dashboard" %}
+
+                <div class="dashboard-grid">
+
+
+                <div class="dashboard-profile">
+                    <h2>My Products</h2>
+
+                    <p>Total Products: {{ products.count }}</p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>In Stock</th>
+                                <th>Sold</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for product in products %}
+                                <tr>
+                                    <td>{{ product.title }}</td>
+                                    <td>${{ product.price }}</td>
+                                    <td>{{ product.quantity }}</td>
+                                    <td>{{ product.sold_quantity }}</td>
+                                    <td>
+                                        {% if product.quantity > 0 and product.available %}
+                                            In Stock
+                                        {% else %}
+                                            Out of Stock
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="5">No products available.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+
+                </div>
+
+            <!-- Seller Profile -->
+            {% elif section == "profile" %}
+
+                 <div class="dashboard-profile">
+                    <h2>Store Profile</h2>
+
+                    <p><strong>Name:</strong>
+                        {{ profile_user.first_name }}
+                        {{ profile_user.last_name }}
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        {{ profile_user.email }}
+                    </p>
+
+                    <p><strong>Phone:</strong>
+                        {{ profile_user.phone_number|default:"Not provided" }}
+                    </p>
+
+                    <p><strong>Position:</strong>
+                        {{ profile_user.position|default:"Not specified" }}
+                    </p>
+
+                    <p><strong>Hire Date:</strong>
+                        {{ profile_user.hire_date|default:"Not specified" }}
+                    </p>
+                </div>
+
+            <!-- Seller Sales -->
+            {% elif section == "sales" %}
+
+                <div class="dashboard-profile">
+                    <h2>Sales Overview</h2>
+
+                    <p>Total Sales: {{ sales_count }}</p>
+                    <p>Products Sold: {{ products_sold }}</p>
+                    <p>Total Revenue: ${{ total_revenue }}</p>
+                </div>
+
+                <div class="dashboard-profile">
+                    <h2>Sales History</h2>
+
+                    {% for sale in sales %}
+                        <p>
+                            {{ sale.product.title }}
+                            — {{ sale.quantity }} pcs
+                            — ${{ sale.amount }}
+                            — {{ sale.sale_date|date:"M d, Y" }}
+                        </p>
+                    {% empty %}
+                        <p>No sales yet.</p>
+                    {% endfor %}
+                </div>
+
+            <!-- Seller Products -->
+            {% elif section == "products" %}
+
+                {% include "main/seller_products.html" %}
+
+            {% endif %}
+
+        {% else %}
+
+            <!-- Customer Profile -->
+            {% if section == "profile" %}
+
+                <div class="dashboard-profile">
+                    <h2>Personal Information</h2>
+
+                    <p><strong>Name:</strong>
+                        {{ profile_user.first_name }}
+                        {{ profile_user.last_name }}
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        {{ profile_user.email }}
+                    </p>
+
+                    <p><strong>Phone:</strong>
+                        {{ profile_user.phone_number|default:"Not provided" }}
+                    </p>
+
+                    <p><strong>Account Type:</strong>
+                        {{ profile_user.get_role_display }}
+                    </p>
+                </div>
+
+            {% endif %}
+
+            <!-- Customer Navigation -->
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <h2>My Orders</h2>
+                    <span>View your purchases.</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <a href="{% url 'favorites' %}">My Wishlist</a>
+                    <span>Your favorite products.</span>
+                </div>
+
+                <div class="dashboard-card">
+                    <a href="{% url 'cart' %}">My Cart</a>
+                    <span>Continue shopping.</span>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "main/layout.html" %}
+
+{% block title %}SHOP — Discover Products You Love{% endblock %}
+
+{% block content %}
+
+<section class="hero hero-compact">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <span class="hero-label">WELCOME TO SHOP</span>
+            <h1>Find your next<br>favorite thing.</h1>
+            <p>
+                Explore products for your lifestyle and discover
+                something special.
+            </p>
+            <a href="#products" class="primary-button">Explore Products</a>
+        </div>
+
+        <div class="hero-decoration">
+            <div class="hero-circle">
+                <span>SHOP</span>
+                <strong>YOUR<br>STYLE</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="content-section" id="products">
+    <div class="container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">OUR COLLECTION</span>
+                <h2>All Products</h2>
+            </div>
+        </div>
+
+        <div class="products-grid">
+            {% for product in featured_products %}
+                <article class="product-card">
+                    <a href="{% url 'product_detail' product.id %}"
+                       class="product-image-placeholder">
+                        <span>{{ product.title|first|upper }}</span>
+                    </a>
+
+                    <div class="product-info">
+                        {% if product.category %}
+                            <span class="product-category">
+                                {{ product.category.name }}
+                            </span>
+                        {% endif %}
+
+                        <h3>
+                            <a href="{% url 'product_detail' product.id %}">
+                                {{ product.title }}
+                            </a>
+                        </h3>
+
+                        <div class="product-card-bottom">
+                            <strong>${{ product.price }}</strong>
+                        </div>
+
+                        <div class="product-card-actions">
+                            <form method="POST" action="{% url 'favorite_add' product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="wishlist-button">
+                                    ♡ Add to Wishlist
+                                </button>
+                            </form>
+
+                            <form method="POST" action="{% url 'cart_add' product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="cart-button">
+                                    Add to Cart
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

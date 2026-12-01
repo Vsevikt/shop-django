@@ -1,0 +1,138 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Sales Overview — SHOP{% endblock %}
+
+{% block content %}
+
+<section class="shopping-page">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="shopping-heading">
+            <div>
+                <span class="section-label">SELLER CENTER</span>
+                <h1>Sales Overview</h1>
+                <p>
+                    Track your sales performance, monitor revenue
+                    and review your transactions.
+                </p>
+            </div>
+
+            <a href="{% url 'user_profile' request.user.id %}"
+               class="text-link">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+
+        <!-- Sales Summary -->
+        <div class="sales-summary">
+
+            <div class="sales-card">
+                <span class="sales-card-label">Total Revenue</span>
+                <h2>${{ total_revenue|default:0|floatformat:2 }}</h2>
+                <p>Revenue from all sales</p>
+            </div>
+
+            <div class="sales-card">
+                <span class="sales-card-label">Total Sales</span>
+                <h2>{{ total_sales|default:0 }}</h2>
+                <p>Completed transactions</p>
+            </div>
+
+            <div class="sales-card">
+                <span class="sales-card-label">Products Sold</span>
+                <h2>{{ products_sold|default:0 }}</h2>
+                <p>Total items sold</p>
+            </div>
+
+            <div class="sales-card">
+                <span class="sales-card-label">Total Customers</span>
+                <h2>{{ total_customers|default:0 }}</h2>
+                <p>Unique customers</p>
+            </div>
+
+        </div>
+
+
+        <!-- Sales History -->
+        <div class="sales-history-section">
+
+            <div class="shopping-heading">
+                <div>
+                    <span class="section-label">TRANSACTIONS</span>
+                    <h2>Sales History</h2>
+                    <p>
+                        Review your transactions and completed sales.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="sales-table-wrapper">
+                <table class="sales-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Sale Date</th>
+                            <th>Quantity</th>
+                            <th>Sale Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for sale in sales %}
+                            <tr>
+                                <td>
+                                    <strong>
+                                        {{ sale.customer.get_full_name|default:sale.customer.email }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'product_detail' sale.product.id %}">
+                                        {{ sale.product.title }}
+                                    </a>
+                                </td>
+
+                                <td>
+                                    {{ sale.sale_date|date:"M d, Y H:i" }}
+                                </td>
+
+                                <td>
+                                    {{ sale.quantity }}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        ${{ sale.amount|floatformat:2 }}
+                                    </strong>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">
+                                    <div class="empty-shopping">
+                                        <h2>No sales yet</h2>
+                                        <p>
+                                            Your sales transactions will appear here
+                                            once customers purchase your products.
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

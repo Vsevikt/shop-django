@@ -1,0 +1,132 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SHOP — Online Store{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}?v=3">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <span>Free shipping on orders over $50</span>
+            <span>Discover something you love</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-main">
+
+            <a href="/" class="logo">SHOP<span>.</span></a>
+
+            <form action="/products/" method="get" class="search-form">
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                    value="{{ request.GET.q|default:'' }}"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="header-actions">
+                {% if user.is_authenticated %}
+
+                    <a href="{% url 'user_profile' user.id %}">
+                        Hi, {{ user.first_name|default:user.email }}
+                    </a>
+
+                    <form method="POST" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit">Log Out</button>
+                    </form>
+
+                {% else %}
+                    <a href="{% url 'login' %}">Sign In</a>
+                    <a href="{% url 'register' %}">Register</a>
+                {% endif %}
+
+                <a href="{% url 'favorites' %}">Wishlist</a>
+                <a href="{% url 'cart' %}">Cart</a>
+            </div>
+
+        </div>
+
+
+        <nav class="main-navigation">
+        <div class="container navigation-inner">
+
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="/products/">All Products</a>
+                <a href="{% url 'categories' %}">Categories</a>
+
+                {% if user.is_authenticated %}
+
+
+                    {% if user.role == "seller" %}
+                        <a href="{% url 'sales_overview' %}">Sales</a>
+                    {% endif %}
+
+                {% endif %}
+            </div>
+
+            {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="seller-link">
+                    Become a Seller
+                </a>
+
+            {% elif user.role == "customer" %}
+                <a href="{% url 'register' %}" class="seller-link">
+                    Become a Seller
+                </a>
+
+<!--            {% elif user.role == "seller" %}-->
+<!--                <a href="{% url 'seller_dashboard' user.id %}" class="seller-link">-->
+<!--                    Seller Account-->
+<!--                </a>-->
+<!--            {% endif %}-->
+
+        </div>
+    </nav>
+
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div>
+                <a href="/" class="logo footer-logo">SHOP<span>.</span></a>
+                <p>Your everyday marketplace for things you love.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="/products">Products</a>
+                <a href="/login">Sign in</a>
+                <a href="/register">Create account</a>
+                <a href="/seller/register">Become a Seller</a>
+            </div>
+        </div>
+
+        <div class="container footer-bottom">
+            <p>© {% now "Y" %} SHOP. All rights reserved.</p>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

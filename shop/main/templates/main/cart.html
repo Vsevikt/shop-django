@@ -1,0 +1,140 @@
+
+{% extends "main/layout.html" %}
+
+{% block title %}Shopping Cart — SHOP{% endblock %}
+
+{% block content %}
+
+<section class="shopping-page">
+    <div class="container">
+
+        <div class="shopping-heading">
+            <div>
+                <span class="section-label">YOUR SHOPPING</span>
+                <h1>Shopping Cart</h1>
+                <p>Review your items before checkout.</p>
+            </div>
+
+            <a href="{% url 'product_list' %}" class="text-link">
+                ← Continue Shopping
+            </a>
+        </div>
+
+        <div class="shopping-layout">
+
+            <div class="cart-items">
+
+                {% for item in cart_items %}
+
+                <article class="cart-item">
+
+                    <div class="cart-product-image">
+                        {% if item.product.image %}
+                            <img
+                                src="{{ item.product.image.url }}"
+                                alt="{{ item.product.title }}"
+                            >
+                        {% else %}
+                            <span>{{ item.product.title|first|upper }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="cart-product-info">
+
+                        <span class="product-category">
+                            {{ item.product.category.name|default:"Product" }}
+                        </span>
+
+                        <h3>{{ item.product.title }}</h3>
+
+                        <strong>${{ item.product.price|floatformat:2 }}</strong>
+
+                    </div>
+
+                    <div class="cart-quantity">
+                        <label>Quantity</label>
+                        <span>{{ item.quantity }}</span>
+                    </div>
+
+                    <div class="cart-item-total">
+                        <strong>
+                            ${{ item.total_price|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                </article>
+
+                {% empty %}
+
+                <div class="empty-shopping">
+
+                    <div class="empty-shopping-icon">🛒</div>
+
+                    <h2>Your cart is empty</h2>
+
+                    <p>
+                        You haven't added any products to your cart yet.
+                    </p>
+
+                    <a href="{% url 'product_list' %}" class="primary-button">
+                        Start Shopping
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <aside class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <strong>{{ cart_items|length }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong>${{ cart_total|default:"0.00"|floatformat:2 }}</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong>Calculated at checkout</strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <strong>${{ cart_total|default:"0.00"|floatformat:2 }}</strong>
+                </div>
+
+                {% if cart_items %}
+
+                    <a href="{% url 'checkout' %}"
+                       class="primary-button checkout-button">
+                        Proceed to Checkout
+                    </a>
+
+                {% else %}
+
+                    <span class="primary-button checkout-button"
+                          style="opacity: 0.5; cursor: not-allowed;">
+                        Proceed to Checkout
+                    </span>
+
+                {% endif %}
+
+                <p class="secure-checkout">Secure checkout</p>
+
+            </aside>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "main/layout.html" %}
+
+{% block title %}Add Product — SHOP{% endblock %}
+
+{% block content %}
+
+<section class="shopping-page">
+    <div class="container">
+
+        <div class="shopping-heading">
+            <div>
+                <span class="section-label">SELLER CENTER</span>
+                <h1>Add New Product</h1>
+                <p>Create a new product listing for your store.</p>
+            </div>
+
+            <a href="{% url 'user_profile' request.user.id %}?section=products"
+               class="text-link">
+                ← Back to My Products
+            </a>
+        </div>
+
+        <div class="dashboard-profile">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    <div class="form-group">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Create Product
+                    </button>
+
+                    <a href="{% url 'user_profile' request.user.id %}?section=products"
+                       class="text-link">
+                        Cancel
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
